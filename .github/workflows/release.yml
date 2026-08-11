@@ -1,0 +1,30 @@
+name: Byg og udgiv plugin-zip
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Byg zip
+        run: |
+          mkdir -p build/renesejling-kundeskab-leads
+          rsync -a --exclude='.git' --exclude='.github' --exclude='build' \
+            ./ build/renesejling-kundeskab-leads/
+          cd build
+          zip -r ../kundeskab-leads.zip renesejling-kundeskab-leads
+
+      - name: Udgiv release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: kundeskab-leads.zip
+          generate_release_notes: true
