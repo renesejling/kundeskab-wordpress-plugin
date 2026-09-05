@@ -4,7 +4,7 @@ Tags: leads, crm, forms, gravity forms, contact form 7, wpforms, fluent forms, e
 Requires at least: 5.8
 Tested up to: 6.6
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPL v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -41,6 +41,10 @@ netværksfejl) lægges i en kø og prøves igen automatisk i op til en time.
 5. Klik "Test forbindelse" for at bekræfte at opsætningen virker.
 
 == Changelog ==
+
+= 1.2.0 =
+* Indsendelser som Gravity Forms, Ninja Forms, Fluent Forms eller Elementor Pro Forms selv har markeret som spam, sendes ikke længere til Kundeskab.
+* Ny filter-hook `rsk_kundeskab_should_send` til egen filtreringslogik.
 
 = 1.1.0 =
 * Tilføjet understøttelse af WPForms, Fluent Forms, Elementor Pro Forms og Ninja Forms.

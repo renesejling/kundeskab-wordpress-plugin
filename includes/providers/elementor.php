@@ -12,6 +12,13 @@ add_action('elementor_pro/forms/new_record', function ($record, $handler) {
         return;
     }
 
+    // Elementor Pro Forms markerer en spam-blokeret indsendelse via
+    // record-status'en (fx honeypot/Akismet-integrationer) i stedet for at
+    // stoppe hooket — uden dette tjek sendes spam videre til Kundeskab.
+    if (method_exists($record, 'get') && $record->get('status') === 'spam') {
+        return;
+    }
+
     $raw_fields = $record->get('fields');
     if (empty($raw_fields) || !is_array($raw_fields)) {
         return;

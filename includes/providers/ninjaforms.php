@@ -12,6 +12,14 @@ add_action('ninja_forms_after_submission', function ($form_data) {
         return;
     }
 
+    // Ninja Forms' anti-spam-handlinger (Akismet, honeypot m.fl.) sætter en
+    // 'spam'-handling på submissionen i stedet for at stoppe hooket — uden
+    // dette tjek sendes spam videre til Kundeskab.
+    $actions = isset($form_data['actions']) ? $form_data['actions'] : array();
+    if (isset($actions['spam']) || isset($actions['akismet']['spam']) || !empty($form_data['spam'])) {
+        return;
+    }
+
     $fields = isset($form_data['fields']) ? $form_data['fields'] : array();
     if (empty($fields) || !is_array($fields)) {
         return;

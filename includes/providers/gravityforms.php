@@ -12,6 +12,15 @@ add_action('gform_after_submission', function ($entry, $form) {
         return;
     }
 
+    // gform_after_submission kører også for entries som Gravity Forms selv
+    // (Akismet, honeypot, reCAPTCHA m.fl.) har markeret som spam — se
+    // https://docs.gravityforms.com/gform_after_submission/, eksempel 9.
+    // Uden dette tjek sendes spam-indsendelser videre til Kundeskab, selvom
+    // de aldrig når GF's egen indbakke.
+    if (rgar($entry, 'status') === 'spam') {
+        return;
+    }
+
     $fields = array();
     foreach ($form['fields'] as $field) {
         $inputs = $field->get_entry_inputs();

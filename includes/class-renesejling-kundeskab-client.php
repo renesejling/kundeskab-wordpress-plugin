@@ -29,6 +29,13 @@ class RSK_Kundeskab_Client {
             return;
         }
 
+        // Giver et site mulighed for at tilføje egen spam-/filtreringslogik
+        // (fx et selvskrevet spamfilter eller en ekstra plugin-integration)
+        // uden at skulle ændre selve pluginnet.
+        if (!apply_filters('rsk_kundeskab_should_send', true, $provider, $external_id, $fields)) {
+            return;
+        }
+
         $payload = wp_json_encode(array_merge(array(
             'provider'     => $provider,
             'external_id'  => (string) $external_id,

@@ -12,6 +12,18 @@ add_action('fluentform/submission_inserted', function ($entry_id, $form_data, $f
         return;
     }
 
+    // Fluent Forms' spamfiltre (Akismet-integration, honeypot m.fl.) gemmer
+    // stadig submissionen med status 'denied'/'spam' i stedet for at stoppe
+    // hooket — uden dette tjek sendes spam videre til Kundeskab.
+    if (function_exists('wpFluent') && $entry_id) {
+        $status = wpFluent()->table('fluentform_submissions')
+            ->where('id', $entry_id)
+            ->value('status');
+        if (in_array($status, array('denied', 'spam', 'trashed'), true)) {
+            return;
+        }
+    }
+
     $data = is_array($form_data) ? $form_data : array();
 
     $out = array();

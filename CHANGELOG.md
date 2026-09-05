@@ -2,6 +2,14 @@
 
 Alle mærkbare ændringer i Kundeskab Leads-pluginnet dokumenteres her.
 
+## [1.2.0] - 2026-09-05
+
+### Rettet
+- Indsendelser som Gravity Forms, Ninja Forms, Fluent Forms eller Elementor Pro Forms selv har markeret som spam (Akismet, honeypot, reCAPTCHA m.fl.), sendes ikke længere videre til Kundeskab. Tidligere kørte flere af formular-hookene også for spam-markerede indsendelser, så spam kunne ende som et lead i Kundeskab selvom det aldrig nåede formularsystemets egen indbakke.
+
+### Tilføjet
+- Ny filter-hook `rsk_kundeskab_should_send($should_send, $provider, $external_id, $fields)` så et site kan tilføje egen filtreringslogik uden at ændre pluginnet.
+
 ## [1.1.0] - 2026-08-11
 
 ### Tilføjet

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Kundeskab Leads
  * Description: Sender formularindsendelser (Gravity Forms, Contact Form 7, WPForms, Fluent Forms, Elementor Forms, Ninja Forms) til Kundeskab som leads.
- * Version: 1.1.0
+ * Version: 1.2.0
  * Author: René Sejling
  * Text Domain: renesejling-kundeskab-leads
  * Requires PHP: 7.4
@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
     exit; // Ingen direkte adgang
 }
 
-define('RSK_LEADS_VERSION', '1.1.0');
+define('RSK_LEADS_VERSION', '1.2.0');
 define('RSK_LEADS_PATH', plugin_dir_path(__FILE__));
 define('RSK_LEADS_FILE', __FILE__);
 
