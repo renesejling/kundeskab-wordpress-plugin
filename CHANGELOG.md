@@ -2,6 +2,11 @@
 
 Alle mærkbare ændringer i Kundeskab Leads-pluginnet dokumenteres her.
 
+## [1.2.1] - 2026-09-09
+
+### Rettet
+- En indsendelse med en ukendt IP-adresse, user-agent eller referer (kan forekomme med Elementor og Ninja Forms) blev afvist af Kundeskab i stedet for gemt som lead, fordi den tomme værdi blev sendt som `null` i stedet for at blive udeladt.
+
 ## [1.2.0] - 2026-09-05
 
 ### Rettet

@@ -36,6 +36,19 @@ class RSK_Kundeskab_Client {
             return;
         }
 
+        // Kundeskabs modtager afviser en 'meta'-nøgle med værdien null eller
+        // et array (kræver rene strenge) — nogle providers (Elementor,
+        // Ninja Forms) kan levere netop det, hvis fx en IP eller user-agent
+        // ikke kunne udledes. Fjern dem her, i stedet for at hele
+        // indsendelsen kasseres server-side med en 422.
+        if (isset($extra['meta']) && is_array($extra['meta'])) {
+            foreach ($extra['meta'] as $key => $value) {
+                if (!is_string($value) || $value === '') {
+                    unset($extra['meta'][$key]);
+                }
+            }
+        }
+
         $payload = wp_json_encode(array_merge(array(
             'provider'     => $provider,
             'external_id'  => (string) $external_id,
