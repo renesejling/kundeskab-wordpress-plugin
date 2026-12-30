@@ -56,5 +56,5 @@ add_action('fluentform/submission_inserted', function ($entry_id, $form_data, $f
             'user_agent' => isset($_SERVER['HTTP_USER_AGENT']) ? sanitize_text_field($_SERVER['HTTP_USER_AGENT']) : null,
             'referer'    => isset($_SERVER['HTTP_REFERER']) ? sanitize_text_field($_SERVER['HTTP_REFERER']) : null,
         ),
-    ));
+    ), isset($form->id) ? $form->id : null);
 }, 20, 3);

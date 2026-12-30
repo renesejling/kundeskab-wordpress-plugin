@@ -2,6 +2,15 @@
 
 Alle mærkbare ændringer i Kundeskab Leads-pluginnet dokumenteres her.
 
+## [1.3.0] - 2026-12-30
+
+### Tilføjet
+- Du kan nu vælge, hvilke formularer der sender leads til Kundeskab, under Indstillinger → Kundeskab Leads. Pluginnet finder selv sitets formularer.
+- Filter-hooken `rsk_kundeskab_should_send` får nu formularens id som femte parameter.
+
+### Uændret
+- Efter opdateringen sendes der stadig leads fra alle formularer, indtil du vælger andet.
+
 ## [1.2.1] - 2026-09-09
 
 ### Rettet

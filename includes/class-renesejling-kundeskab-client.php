@@ -19,8 +19,9 @@ class RSK_Kundeskab_Client {
      * @param string $external_id unik id fra formular-pluginet
      * @param array  $fields      liste af felter: [['key'=>..,'label'=>..,'type'=>..,'value'=>..], ...]
      * @param array  $extra       ekstra payload-nøgler (consent, utm, meta)
+     * @param string|int|null $form_id formularens id i formular-pluginet
      */
-    public function send($provider, $external_id, array $fields, array $extra = array()) {
+    public function send($provider, $external_id, array $fields, array $extra = array(), $form_id = null) {
         $endpoint  = get_option('rsk_kundeskab_endpoint');
         $source_id = get_option('rsk_kundeskab_source_id');
         $secret    = get_option('rsk_kundeskab_secret');
@@ -29,10 +30,15 @@ class RSK_Kundeskab_Client {
             return;
         }
 
+        // Kun formularer valgt under Indstillinger → Kundeskab Leads.
+        if (!RSK_Kundeskab_Forms::is_allowed($provider, $form_id)) {
+            return;
+        }
+
         // Giver et site mulighed for at tilføje egen spam-/filtreringslogik
         // (fx et selvskrevet spamfilter eller en ekstra plugin-integration)
         // uden at skulle ændre selve pluginnet.
-        if (!apply_filters('rsk_kundeskab_should_send', true, $provider, $external_id, $fields)) {
+        if (!apply_filters('rsk_kundeskab_should_send', true, $provider, $external_id, $fields, $form_id)) {
             return;
         }
 
