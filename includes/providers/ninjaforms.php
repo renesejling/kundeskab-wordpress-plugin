@@ -60,5 +60,5 @@ add_action('ninja_forms_after_submission', function ($form_data) {
             'user_agent' => isset($_SERVER['HTTP_USER_AGENT']) ? sanitize_text_field($_SERVER['HTTP_USER_AGENT']) : null,
             'referer'    => isset($_SERVER['HTTP_REFERER']) ? sanitize_text_field($_SERVER['HTTP_REFERER']) : null,
         ),
-    ));
+    ), isset($form_data['form_id']) ? $form_data['form_id'] : null);
 });

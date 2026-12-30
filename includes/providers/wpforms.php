@@ -46,5 +46,5 @@ add_action('wpforms_process_complete', function ($fields, $entry, $form_data, $e
             'user_agent' => isset($_SERVER['HTTP_USER_AGENT']) ? sanitize_text_field($_SERVER['HTTP_USER_AGENT']) : null,
             'referer'    => isset($_SERVER['HTTP_REFERER']) ? sanitize_text_field($_SERVER['HTTP_REFERER']) : null,
         ),
-    ));
+    ), isset($form_data['id']) ? $form_data['id'] : null);
 }, 10, 4);

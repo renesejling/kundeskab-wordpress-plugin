@@ -59,5 +59,5 @@ add_action('gform_after_submission', function ($entry, $form) {
             'user_agent' => rgar($entry, 'user_agent'),
             'referer'    => rgar($entry, 'source_url'),
         ),
-    ));
+    ), rgar($form, 'id'));
 }, 10, 2);

@@ -55,5 +55,5 @@ add_action('wpcf7_mail_sent', function ($contact_form) {
             'user_agent' => $submission->get_meta('user_agent'),
             'referer'    => $submission->get_meta('url'),
         ),
-    ));
+    ), $contact_form->id());
 });

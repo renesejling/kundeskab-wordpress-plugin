@@ -61,5 +61,5 @@ add_action('elementor_pro/forms/new_record', function ($record, $handler) {
             'user_agent' => isset($meta['user_agent']) ? $meta['user_agent'] : null,
             'referer'    => isset($meta['referer']) ? $meta['referer'] : null,
         ),
-    ));
+    ), $record->get_form_settings('id'));
 }, 10, 2);
